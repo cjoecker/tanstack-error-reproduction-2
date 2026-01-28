@@ -1,12 +1,13 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import {HeadContent, Scripts, createRootRoute, RouterProvider} from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import Header from '../components/Header'
 
 import appCss from '../styles.css?url'
+import {getRouter, RouterContext} from "@/router.tsx";
 
-export const Route = createRootRoute({
+export const Route = createRootRoute<RouterContext>({
   head: () => ({
     meta: [
       {
@@ -39,6 +40,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <Header />
+        <RouterProvider router={getRouter()} context={{ isLoading: true }} />
         {children}
         <TanStackDevtools
           config={{
